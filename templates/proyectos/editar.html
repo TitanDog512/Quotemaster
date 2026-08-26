@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Editar {{ proyecto.Project_id }} — QuoteMaster{% endblock %}
+{% block page_title %}Editar {{ proyecto.Project_id }}{% endblock %}
+{% block topbar_actions %}
+    <a href="/proyectos/{{ proyecto.Project_id }}" class="btn btn-outline">← Volver</a>
+{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:640px;">
+    <div class="card-header">Editar datos del proyecto</div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="form-grid">
+                <div class="field">
+                    <label>ID Proyecto</label>
+                    <input type="text" value="{{ proyecto.Project_id }}" disabled
+                           style="background:#f0f2f5; color:var(--muted);">
+                </div>
+                <div class="field">
+                    <label>Fecha</label>
+                    <input type="date" name="date" value="{{ proyecto.Date or '' }}">
+                </div>
+                <div class="field">
+                    <label>Cliente</label>
+                    <input type="text" name="customer" value="{{ proyecto.Customer or '' }}" placeholder="Nombre del cliente">
+                </div>
+                <div class="field">
+                    <label>Asesor *</label>
+                    <select name="advisor_id" required>
+                        {% for a in advisors %}
+                        <option value="{{ a.Advisor_id }}" {{ 'selected' if a.Advisor_id == proyecto.Advisor_id }}>
+                            {{ a.Advisor_name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div style="margin-top:20px; display:flex; gap:10px;">
+                <button type="submit" class="btn btn-accent">Guardar cambios</button>
+                <a href="/proyectos/{{ proyecto.Project_id }}" class="btn btn-outline">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ proyecto.Project_id }} — QuoteMaster{% endblock %}
+{% block page_title %}{{ proyecto.Project_id }}{% endblock %}
+{% block topbar_actions %}
+    <a href="/proyectos/{{ proyecto.Project_id }}/editar" class="btn btn-outline">✎ Editar</a>
+    <a href="/quotes/nuevo" class="btn btn-accent">+ Nueva cotización</a>
+    <a href="/proyectos" class="btn btn-outline">← Proyectos</a>
+{% endblock %}
+
+{% block content %}
+<div style="display:grid; grid-template-columns:1fr 2fr; gap:20px;">
+
+    <div class="card">
+        <div class="card-header">Información del proyecto</div>
+        <div class="card-body">
+            <div class="detail-grid">
+                <span class="detail-label">Cliente</span>
+                <span class="detail-value">{{ proyecto.Customer or '—' }}</span>
+                <span class="detail-label">Asesor</span>
+                <span class="detail-value">{{ proyecto.Advisor_name or '—' }}</span>
+                <span class="detail-label">Fecha</span>
+                <span class="detail-value">{{ proyecto.Date or '—' }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+            Cotizaciones del proyecto
+            <a href="/quotes/nuevo" class="btn btn-outline btn-sm">+ Agregar</a>
+        </div>
+        <div class="table-wrap">
+            {% if quotes %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Quote ID</th>
+                        <th>Marca / Modelo</th>
+                        <th>Cantidad</th>
+                        <th>Orden</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for q in quotes %}
+                    <tr>
+                        <td><strong>{{ q.Quote_id }}</strong></td>
+                        <td>{{ q.Brand }} {{ q.Model }}</td>
+                        <td>{{ q.Quantity }}</td>
+                        <td>
+                            {% if q.Order_id %}
+                            <span class="badge badge-green">{{ q.Order_id }}</span>
+                            {% else %}
+                            <span class="badge badge-gray">Sin orden</span>
+                            {% endif %}
+                        </td>
+                        <td><a href="/quotes/{{ q.Quote_id }}" class="btn btn-outline btn-sm">Ver</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <strong>Sin cotizaciones aún</strong>
+                <p><a href="/quotes/nuevo">Agregar cotización →</a></p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

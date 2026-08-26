@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Modelos — QuoteMaster{% endblock %}
+{% block page_title %}Modelos de Fábrica{% endblock %}
+
+{% block content %}
+<div style="display:grid; grid-template-columns:1fr 2fr; gap:20px;">
+    <div class="card">
+        <div class="card-header">Nuevo modelo</div>
+        <div class="card-body">
+            <form method="POST" action="/modelos/nuevo">
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <div class="field">
+                        <label>Marca *</label>
+                        <input type="text" name="brand" placeholder="Toyota" required>
+                    </div>
+                    <div class="field">
+                        <label>Modelo *</label>
+                        <input type="text" name="model" placeholder="RRE200H" required>
+                    </div>
+                    <div class="field">
+                        <label>Fábrica</label>
+                        <input type="text" name="factory" placeholder="Toyota Industries">
+                    </div>
+                    <div class="field">
+                        <label>Moneda</label>
+                        <select name="currency">
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Descuento de lista (%)</label>
+                        <input type="number" step="0.01" name="list_discount" placeholder="0.23">
+                    </div>
+                    <button type="submit" class="btn btn-accent">Agregar modelo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Catálogo de modelos</div>
+        <div class="table-wrap">
+            {% if modelos %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Fábrica</th>
+                        <th>Moneda</th>
+                        <th>Dto. Lista</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in modelos %}
+                    <tr>
+                        <td><strong>{{ m.Brand }}</strong></td>
+                        <td>{{ m.Model }}</td>
+                        <td>{{ m.Factory or '—' }}</td>
+                        <td>{{ m.Currency or '—' }}</td>
+                        <td>{{ (m.List_discount * 100)|round(1) if m.List_discount else '—' }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state"><strong>Sin modelos registrados</strong></div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

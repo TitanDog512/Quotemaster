@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Inventario — QuoteMaster{% endblock %}
+{% block page_title %}Inventario{% endblock %}
+{% block topbar_actions %}
+    <a href="/inventario/nuevo" class="btn btn-accent">+ Registrar equipo</a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="table-wrap">
+        {% if equipos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Orden</th>
+                    <th>Modelo</th>
+                    <th>Serie carro</th>
+                    <th>Cliente asignado</th>
+                    <th>Fecha llegada</th>
+                    <th>Baterías</th>
+                    <th>Cargadores</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in equipos %}
+                <tr>
+                    <td>{{ e.Order_id }}</td>
+                    <td>{{ e.Model or '—' }}</td>
+                    <td><code>{{ e.Serial_number or '—' }}</code></td>
+                    <td>{{ e.Assigned_customer or '—' }}</td>
+                    <td>{{ e.Expected_date_of_arrival or '—' }}</td>
+                    <td><span class="badge {{ 'badge-green' if e.num_baterias > 0 else 'badge-gray' }}">{{ e.num_baterias }}</span></td>
+                    <td><span class="badge {{ 'badge-green' if e.num_cargadores > 0 else 'badge-gray' }}">{{ e.num_cargadores }}</span></td>
+                    <td><a href="/inventario/{{ e.Inventory_id }}" class="btn btn-outline btn-sm">Ver</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <strong>Sin equipos en inventario</strong>
+            <p><a href="/inventario/nuevo">Registrar el primero →</a></p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

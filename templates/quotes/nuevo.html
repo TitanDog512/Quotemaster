@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Nueva Cotización — QuoteMaster{% endblock %}
+{% block page_title %}Nueva Cotización{% endblock %}
+{% block topbar_actions %}
+    <a href="/quotes" class="btn btn-outline">← Volver</a>
+{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:900px;">
+    <div class="card-header">Datos de la cotización</div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="form-grid">
+                <!-- Identificación -->
+                <div class="section-divider">Identificación</div>
+                <div class="field">
+                    <label>Quote ID *</label>
+                    <input type="text" name="quote_id" placeholder="QT-004" required>
+                </div>
+                <div class="field">
+                    <label>Proyecto *</label>
+                    <select name="project_id" required>
+                        <option value="">— Selecciona —</option>
+                        {% for p in proyectos %}
+                        <option value="{{ p.Project_id }}">{{ p.Project_id }} — {{ p.Customer }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Modelo *</label>
+                    <select name="factory_id" required>
+                        <option value="">— Selecciona —</option>
+                        {% for m in modelos %}
+                        <option value="{{ m.id }}">{{ m.Brand }} {{ m.Model }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Cantidad</label>
+                    <input type="number" name="quantity" min="1" value="1">
+                </div>
+                <div class="field">
+                    <label>Número de orden (si aplica)</label>
+                    <input type="text" name="order_id" placeholder="ORD-003">
+                </div>
+
+                <!-- Mástil y horquillas -->
+                <div class="section-divider">Mástil y Horquillas</div>
+                <div class="field">
+                    <label>Tipo de mástil</label>
+                    <select name="mast_type">
+                        <option value="">— Selecciona —</option>
+                        <option>Simplex</option>
+                        <option>Duplex</option>
+                        <option>Triplex</option>
+                        <option>Quad</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Altura mástil (mm)</label>
+                    <input type="number" name="mast_height" placeholder="3000">
+                </div>
+                <div class="field">
+                    <label>Attachments</label>
+                    <input type="text" name="mast_attach" placeholder="Side shift, rotator...">
+                </div>
+                <div class="field"></div>
+                <div class="field">
+                    <label>Largo de horquillas (mm)</label>
+                    <input type="number" step="0.01" name="fork_length" placeholder="1200">
+                </div>
+                <div class="field">
+                    <label>Ancho de horquillas (mm)</label>
+                    <input type="number" step="0.01" name="fork_width" placeholder="150">
+                </div>
+
+                <!-- Batería -->
+                <div class="section-divider">Batería</div>
+                <div class="field">
+                    <label>Tipo de batería</label>
+                    <select name="battery_type">
+                        <option value="">— Selecciona —</option>
+                        <option>Lead Acid</option>
+                        <option>Lithium</option>
+                        <option>IC (Internal Combustion)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Voltaje (V)</label>
+                    <input type="number" name="voltage" placeholder="48">
+                </div>
+                <div class="field">
+                    <label>Amperaje (Ah)</label>
+                    <input type="number" step="0.01" name="amperage" placeholder="600">
+                </div>
+                <div class="field">
+                    <label>Precio batería (USD)</label>
+                    <input type="number" step="0.01" name="battery_price" placeholder="2500.00">
+                </div>
+                <div class="field">
+                    <label>Compartimento</label>
+                    <input type="text" name="compartment" placeholder="Dimensiones o código">
+                </div>
+                <div class="field" style="justify-content:flex-end; padding-top:20px;">
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                        <input type="checkbox" name="spare_battery"> Incluye batería de repuesto
+                    </label>
+                </div>
+
+                <!-- Cargador -->
+                <div class="section-divider">Cargador</div>
+                <div class="field" style="padding-top:8px;">
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                        <input type="checkbox" name="charger_from_factory" checked> Cargador de fábrica
+                    </label>
+                </div>
+                <div class="field">
+                    <label>Modelo de cargador</label>
+                    <input type="text" name="charger_model" placeholder="Código o modelo">
+                </div>
+                <div class="field">
+                    <label>Voltaje cargador (V)</label>
+                    <input type="number" step="0.01" name="charger_volt" placeholder="220">
+                </div>
+                <div class="field">
+                    <label>Amperaje cargador (A)</label>
+                    <input type="number" step="0.01" name="charger_amperage" placeholder="30">
+                </div>
+                <div class="field">
+                    <label>Alimentación</label>
+                    <select name="charger_feed">
+                        <option value="">— Selecciona —</option>
+                        <option>Monofásico</option>
+                        <option>Trifásico</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Part number</label>
+                    <input type="text" name="part_number" placeholder="PN-XXXX">
+                </div>
+            </div>
+
+            <div style="margin-top:24px; display:flex; gap:10px;">
+                <button type="submit" class="btn btn-accent">Guardar cotización</button>
+                <a href="/quotes" class="btn btn-outline">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

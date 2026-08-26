@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Nuevo Proyecto — QuoteMaster{% endblock %}
+{% block page_title %}Nuevo Proyecto{% endblock %}
+{% block topbar_actions %}
+    <a href="/proyectos" class="btn btn-outline">← Volver</a>
+{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:640px;">
+    <div class="card-header">Datos del proyecto</div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="form-grid">
+                <div class="field">
+                    <label>ID Proyecto *</label>
+                    <input type="text" name="project_id" placeholder="PRY-2026-004" required>
+                </div>
+                <div class="field">
+                    <label>Fecha</label>
+                    <input type="date" name="date">
+                </div>
+                <div class="field">
+                    <label>Cliente</label>
+                    <input type="text" name="customer" placeholder="Nombre del cliente">
+                </div>
+                <div class="field">
+                    <label>Asesor *</label>
+                    <select name="advisor_id" required>
+                        <option value="">— Selecciona —</option>
+                        {% for a in advisors %}
+                        <option value="{{ a.Advisor_id }}">{{ a.Advisor_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div style="margin-top:20px; display:flex; gap:10px;">
+                <button type="submit" class="btn btn-accent">Guardar proyecto</button>
+                <a href="/proyectos" class="btn btn-outline">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

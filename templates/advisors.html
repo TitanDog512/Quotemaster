@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Asesores — QuoteMaster{% endblock %}
+{% block page_title %}Asesores{% endblock %}
+
+{% block content %}
+<div style="display:grid; grid-template-columns:1fr 2fr; gap:20px;">
+    <div class="card">
+        <div class="card-header">Nuevo asesor</div>
+        <div class="card-body">
+            <form method="POST" action="/advisors/nuevo">
+                <div class="field" style="margin-bottom:14px;">
+                    <label>Nombre completo</label>
+                    <input type="text" name="advisor_name" placeholder="Nombre del asesor" required>
+                </div>
+                <button type="submit" class="btn btn-accent">Agregar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Lista de asesores</div>
+        <div class="table-wrap">
+            {% if advisors %}
+            <table>
+                <thead><tr><th>ID</th><th>Nombre</th><th>Proyectos</th></tr></thead>
+                <tbody>
+                    {% for a in advisors %}
+                    <tr>
+                        <td>{{ a.Advisor_id }}</td>
+                        <td><strong>{{ a.Advisor_name }}</strong></td>
+                        <td><span class="badge badge-gray">{{ a.num_proyectos }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state"><strong>Sin asesores registrados</strong></div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

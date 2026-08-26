@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}QuoteMaster{% endblock %}</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy:   #0d1b2a;
+            --steel:  #1b3a52;
+            --accent: #e8a020;
+            --light:  #f4f7fb;
+            --white:  #ffffff;
+            --text:   #1a2332;
+            --muted:  #6b7a8d;
+            --border: #dde3ec;
+            --success:#2e7d52;
+            --error:  #c0392b;
+            --radius: 6px;
+            --shadow: 0 1px 4px rgba(0,0,0,.10);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            width: 220px;
+            min-height: 100vh;
+            background: var(--navy);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            position: fixed;
+            top: 0; left: 0; bottom: 0;
+        }
+
+        .sidebar-logo {
+            padding: 24px 20px 20px;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .sidebar-logo span {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .sidebar-logo h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--white);
+            margin-top: 2px;
+        }
+
+        .sidebar nav { padding: 16px 0; flex: 1; }
+
+        .nav-section {
+            padding: 10px 20px 4px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.3);
+        }
+
+        .sidebar nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 20px;
+            color: rgba(255,255,255,.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: background .15s, color .15s;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            background: rgba(255,255,255,.07);
+            color: var(--white);
+        }
+
+        .sidebar nav a.active { border-left: 3px solid var(--accent); }
+
+        .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+
+        /* ── Main ── */
+        .main {
+            margin-left: 220px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 0 32px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar h2 { font-size: 16px; font-weight: 600; color: var(--text); }
+
+        .topbar-actions { display: flex; gap: 10px; }
+
+        .content { padding: 28px 32px; flex: 1; }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .card-body { padding: 20px; }
+
+        /* ── Stat cards ── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        .stat-accent { border-top: 3px solid var(--accent); }
+
+        /* ── Table ── */
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        thead th {
+            background: var(--light);
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr { border-bottom: 1px solid var(--border); transition: background .1s; }
+        tbody tr:hover { background: #f8fafc; }
+        tbody td { padding: 11px 14px; }
+
+        /* ── Buttons ── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: opacity .15s;
+        }
+
+        .btn:hover { opacity: .85; }
+        .btn-primary   { background: var(--navy);    color: var(--white); }
+        .btn-accent    { background: var(--accent);  color: var(--navy); }
+        .btn-outline   { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-danger    { background: var(--error);   color: var(--white); }
+        .btn-sm        { padding: 5px 10px; font-size: 12px; }
+
+        /* ── Forms ── */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+        .form-full { grid-column: 1 / -1; }
+
+        .field { display: flex; flex-direction: column; gap: 5px; }
+        .field label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+        .field input,
+        .field select,
+        .field textarea {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 8px 12px;
+            font-size: 14px;
+            color: var(--text);
+            background: var(--white);
+            transition: border-color .15s;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: none;
+            border-color: var(--steel);
+        }
+
+        .section-divider {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: var(--accent);
+            padding: 20px 0 8px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 16px;
+            grid-column: 1 / -1;
+        }
+
+        /* ── Badges ── */
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .badge-green  { background: #d4edda; color: #155724; }
+        .badge-yellow { background: #fff3cd; color: #856404; }
+        .badge-gray   { background: #e9ecef; color: #495057; }
+
+        /* ── Flash messages ── */
+        .flash-list { list-style: none; margin-bottom: 20px; }
+
+        .flash-item {
+            padding: 10px 16px;
+            border-radius: var(--radius);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .flash-success { background: #d4edda; color: #155724; border-left: 4px solid var(--success); }
+        .flash-error   { background: #f8d7da; color: #721c24; border-left: 4px solid var(--error); }
+
+        /* ── Detail grid ── */
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+        .detail-row { display: contents; }
+        .detail-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; padding: 10px 0; border-bottom: 1px solid var(--border); }
+        .detail-value { font-size: 14px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--muted);
+        }
+        .empty-state p { margin-top: 8px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-logo">
+        <span>Sistema</span>
+        <h1>QuoteMaster</h1>
+    </div>
+    <nav>
+        <div class="nav-section">Principal</div>
+        <a href="/" class="{{ 'active' if request.path == '/' }}">
+            <span class="nav-icon">▦</span> Dashboard
+        </a>
+
+        <div class="nav-section">Gestión</div>
+        <a href="/proyectos" class="{{ 'active' if '/proyectos' in request.path }}">
+            <span class="nav-icon">📁</span> Proyectos
+        </a>
+        <a href="/quotes" class="{{ 'active' if '/quotes' in request.path }}">
+            <span class="nav-icon">📋</span> Cotizaciones
+        </a>
+        <a href="/inventario" class="{{ 'active' if '/inventario' in request.path }}">
+            <span class="nav-icon">📦</span> Inventario
+        </a>
+
+        <div class="nav-section">Catálogos</div>
+        <a href="/advisors" class="{{ 'active' if '/advisors' in request.path }}">
+            <span class="nav-icon">👤</span> Asesores
+        </a>
+        <a href="/modelos" class="{{ 'active' if '/modelos' in request.path }}">
+            <span class="nav-icon">🏭</span> Modelos
+        </a>
+    </nav>
+</aside>
+
+<div class="main">
+    <div class="topbar">
+        <h2>{% block page_title %}{% endblock %}</h2>
+        <div class="topbar-actions">{% block topbar_actions %}{% endblock %}</div>
+    </div>
+
+    <div class="content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <ul class="flash-list">
+            {% for cat, msg in messages %}
+            <li class="flash-item flash-{{ cat }}">{{ msg }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — QuoteMaster{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card stat-accent">
+        <div class="stat-label">Proyectos</div>
+        <div class="stat-value">{{ total_proyectos }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Cotizaciones</div>
+        <div class="stat-value">{{ total_quotes }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Órdenes activas</div>
+        <div class="stat-value">{{ total_ordenes }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Equipos en inventario</div>
+        <div class="stat-value">{{ total_equipos }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+        Proyectos recientes
+        <a href="/proyectos" class="btn btn-outline btn-sm">Ver todos →</a>
+    </div>
+    <div class="table-wrap">
+        {% if ultimos_proyectos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Proyecto</th>
+                    <th>Cliente</th>
+                    <th>Asesor</th>
+                    <th>Fecha</th>
+                    <th>Cotizaciones</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in ultimos_proyectos %}
+                <tr>
+                    <td><strong>{{ p.Project_id }}</strong></td>
+                    <td>{{ p.Customer or '—' }}</td>
+                    <td>{{ p.Advisor_name or '—' }}</td>
+                    <td>{{ p.Date or '—' }}</td>
+                    <td>
+                        <span class="badge {{ 'badge-green' if p.num_quotes > 0 else 'badge-gray' }}">
+                            {{ p.num_quotes }} quote{{ 's' if p.num_quotes != 1 }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="/proyectos/{{ p.Project_id }}" class="btn btn-outline btn-sm">Ver</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <strong>Sin proyectos aún</strong>
+            <p><a href="/proyectos/nuevo">Crea tu primer proyecto →</a></p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

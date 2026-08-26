@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Cotizaciones — QuoteMaster{% endblock %}
+{% block page_title %}Cotizaciones{% endblock %}
+{% block topbar_actions %}
+    <a href="/quotes/nuevo" class="btn btn-accent">+ Nueva cotización</a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="table-wrap">
+        {% if quotes %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Quote ID</th>
+                    <th>Proyecto</th>
+                    <th>Cliente</th>
+                    <th>Marca / Modelo</th>
+                    <th>Cantidad</th>
+                    <th>Estado</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for q in quotes %}
+                <tr>
+                    <td><strong>{{ q.Quote_id }}</strong></td>
+                    <td><a href="/proyectos/{{ q.Project_id }}">{{ q.Project_id }}</a></td>
+                    <td>{{ q.Customer or '—' }}</td>
+                    <td>{{ q.Brand }} {{ q.Model }}</td>
+                    <td>{{ q.Quantity }}</td>
+                    <td>
+                        <span class="badge {{ 'badge-green' if q.Order_id else 'badge-yellow' }}">
+                            {{ q.estado }}
+                        </span>
+                    </td>
+                    <td><a href="/quotes/{{ q.Quote_id }}" class="btn btn-outline btn-sm">Ver</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <strong>No hay cotizaciones registradas</strong>
+            <p><a href="/quotes/nuevo">Crea la primera →</a></p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

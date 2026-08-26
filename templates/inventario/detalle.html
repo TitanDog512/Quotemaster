@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Equipo {{ equipo.Serial_number }} — QuoteMaster{% endblock %}
+{% block page_title %}Equipo: {{ equipo.Serial_number }}{% endblock %}
+{% block topbar_actions %}
+    <a href="/inventario" class="btn btn-outline">← Inventario</a>
+{% endblock %}
+
+{% block content %}
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px;">
+    <div class="card">
+        <div class="card-header">Información del equipo</div>
+        <div class="card-body">
+            <div class="detail-grid">
+                <span class="detail-label">Orden</span>
+                <span class="detail-value">{{ equipo.Order_id }}</span>
+                <span class="detail-label">Modelo</span>
+                <span class="detail-value">{{ equipo.Model or '—' }}</span>
+                <span class="detail-label">N° Serie</span>
+                <span class="detail-value"><code>{{ equipo.Serial_number }}</code></span>
+                <span class="detail-label">Cliente</span>
+                <span class="detail-value">{{ equipo.Assigned_customer or '—' }}</span>
+                <span class="detail-label">Fecha llegada</span>
+                <span class="detail-value">{{ equipo.Expected_date_of_arrival or '—' }}</span>
+                <span class="detail-label">Precio lista</span>
+                <span class="detail-value">{{ equipo.List_price_meisa or '—' }} USD</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Agregar series -->
+    <div class="card">
+        <div class="card-header">Agregar número de serie</div>
+        <div class="card-body">
+            <form method="POST" action="/inventario/{{ equipo.Inventory_id }}/agregar-serie">
+                <div class="form-grid">
+                    <div class="field form-full">
+                        <label>Tipo</label>
+                        <select name="tipo">
+                            <option value="bateria">Batería</option>
+                            <option value="cargador">Cargador</option>
+                        </select>
+                    </div>
+                    <div class="field form-full">
+                        <label>Número de serie *</label>
+                        <input type="text" name="serial" placeholder="SN-BAT-0001" required>
+                    </div>
+                </div>
+                <div style="margin-top:14px;">
+                    <button type="submit" class="btn btn-primary btn-sm">Agregar serie</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+    <div class="card">
+        <div class="card-header">Baterías ({{ baterias|length }})</div>
+        <div class="table-wrap">
+            {% if baterias %}
+            <table>
+                <thead><tr><th>N° Serie</th><th>Tipo</th><th>Voltaje</th></tr></thead>
+                <tbody>
+                    {% for b in baterias %}
+                    <tr>
+                        <td><code>{{ b.Serial_number }}</code></td>
+                        <td>{{ b.Battery_type or '—' }}</td>
+                        <td>{{ b.Voltage or '—' }} V</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state"><strong>Sin baterías registradas</strong></div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Cargadores ({{ cargadores|length }})</div>
+        <div class="table-wrap">
+            {% if cargadores %}
+            <table>
+                <thead><tr><th>N° Serie</th><th>Modelo</th></tr></thead>
+                <tbody>
+                    {% for c in cargadores %}
+                    <tr>
+                        <td><code>{{ c.Serial_number }}</code></td>
+                        <td>{{ c.Charger_model or '—' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state"><strong>Sin cargadores registrados</strong></div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

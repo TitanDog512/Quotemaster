@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Registrar Equipo — QuoteMaster{% endblock %}
+{% block page_title %}Registrar Equipo en Inventario{% endblock %}
+{% block topbar_actions %}
+    <a href="/inventario" class="btn btn-outline">← Volver</a>
+{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:640px;">
+    <div class="card-header">Datos del equipo recibido</div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="form-grid">
+                <div class="field">
+                    <label>Orden *</label>
+                    <select name="order_id" required>
+                        <option value="">— Selecciona orden —</option>
+                        {% for o in ordenes %}
+                        <option value="{{ o.Order_id }}">{{ o.Order_id }} — {{ o.Customer }} ({{ o.Model }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Modelo</label>
+                    <input type="text" name="model" placeholder="RRE200H">
+                </div>
+                <div class="field">
+                    <label>N° serie carro *</label>
+                    <input type="text" name="serial_number" placeholder="SN-TY-0004" required>
+                </div>
+                <div class="field">
+                    <label>Cliente asignado</label>
+                    <input type="text" name="assigned_customer" placeholder="Nombre cliente">
+                </div>
+                <div class="field">
+                    <label>Fecha esperada de llegada</label>
+                    <input type="date" name="expected_date">
+                </div>
+                <div class="field">
+                    <label>Precio lista Meisa (USD)</label>
+                    <input type="number" step="0.01" name="list_price" placeholder="35000.00">
+                </div>
+            </div>
+            <div style="margin-top:20px; display:flex; gap:10px;">
+                <button type="submit" class="btn btn-accent">Registrar equipo</button>
+                <a href="/inventario" class="btn btn-outline">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

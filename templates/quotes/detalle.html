@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}{{ quote.Quote_id }} — QuoteMaster{% endblock %}
+{% block page_title %}{{ quote.Quote_id }}{% endblock %}
+{% block topbar_actions %}
+    <a href="/quotes/{{ quote.Quote_id }}/editar" class="btn btn-outline">✎ Editar</a>
+    <a href="/proyectos/{{ quote.Project_id }}" class="btn btn-outline">← Proyecto</a>
+    <a href="/quotes" class="btn btn-outline">Cotizaciones</a>
+{% endblock %}
+
+{% block content %}
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px;">
+
+    <div class="card">
+        <div class="card-header">Resumen</div>
+        <div class="card-body">
+            <div class="detail-grid">
+                <span class="detail-label">Cliente</span>
+                <span class="detail-value">{{ quote.Customer or '—' }}</span>
+                <span class="detail-label">Marca / Modelo</span>
+                <span class="detail-value">{{ quote.Brand }} {{ quote.Model }}</span>
+                <span class="detail-label">Cantidad</span>
+                <span class="detail-value">{{ quote.Quantity }}</span>
+                <span class="detail-label">Descuento lista</span>
+                <span class="detail-value">{{ (quote.List_discount * 100)|round(1) }}%</span>
+                <span class="detail-label">Moneda</span>
+                <span class="detail-value">{{ quote.Currency or '—' }}</span>
+                <span class="detail-label">Orden</span>
+                <span class="detail-value">
+                    {% if quote.Order_id %}
+                    <span class="badge badge-green">{{ quote.Order_id }}</span>
+                    {% else %}
+                    <span class="badge badge-yellow">Sin orden aún</span>
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    {% if details %}
+    <div class="card">
+        <div class="card-header">Mástil y Horquillas</div>
+        <div class="card-body">
+            <div class="detail-grid">
+                <span class="detail-label">Tipo mástil</span>
+                <span class="detail-value">{{ details.Mast_type or '—' }}</span>
+                <span class="detail-label">Altura</span>
+                <span class="detail-value">{{ details.Mast_height or '—' }} mm</span>
+                <span class="detail-label">Attachments</span>
+                <span class="detail-value">{{ details.Mast_attach or '—' }}</span>
+                <span class="detail-label">Largo horquillas</span>
+                <span class="detail-value">{{ details.Fork_length or '—' }} mm</span>
+                <span class="detail-label">Ancho horquillas</span>
+                <span class="detail-value">{{ details.Fork_width or '—' }} mm</span>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if battery %}
+    <div class="card">
+        <div class="card-header">Batería</div>
+        <div class="card-body">
+            <div class="detail-grid">
+                <span class="detail-label">Tipo</span>
+                <span class="detail-value">{{ battery.Battery_type or '—' }}</span>
+                <span class="detail-label">Voltaje</span>
+                <span class="detail-value">{{ battery.Voltage or '—' }} V</span>
+                <span class="detail-label">Amperaje</span>
+                <span class="detail-value">{{ battery.Amperage or '—' }} Ah</span>
+                <span class="detail-label">Precio</span>
+                <span class="detail-value">{{ battery.Price or '—' }} USD</span>
+                <span class="detail-label">Repuesto</span>
+                <span class="detail-value">{{ 'Sí' if battery.Spare_battery else 'No' }}</span>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if charger %}
+    <div class="card">
+        <div class="card-header">Cargador</div>
+        <div class="card-body">
+            <div class="detail-grid">
+                <span class="detail-label">Modelo</span>
+                <span class="detail-value">{{ charger.Charger_model or '—' }}</span>
+                <span class="detail-label">Voltaje</span>
+                <span class="detail-value">{{ charger.Charger_volt or '—' }} V</span>
+                <span class="detail-label">Amperaje</span>
+                <span class="detail-value">{{ charger.Charger_amperage or '—' }} A</span>
+                <span class="detail-label">Alimentación</span>
+                <span class="detail-value">{{ charger.Charger_feed or '—' }}</span>
+                <span class="detail-label">Part number</span>
+                <span class="detail-value">{{ charger.Part_number or '—' }}</span>
+                <span class="detail-label">De fábrica</span>
+                <span class="detail-value">{{ 'Sí' if charger.Charger_from_factory else 'No' }}</span>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+{% if sprs %}
+<div class="card" style="margin-bottom:20px;">
+    <div class="card-header">Special Price Requests (SPR)</div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>SPR ID</th>
+                    <th>Desc. solicitado</th>
+                    <th>Desc. aceptado</th>
+                    <th>Precio competidor</th>
+                    <th>Precio final</th>
+                    <th>GAP</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in sprs %}
+                <tr>
+                    <td><strong>{{ s.Spr_id }}</strong></td>
+                    <td>{{ s.Requested_discount }}%</td>
+                    <td>{{ s.Accepted_discount or '—' }}%</td>
+                    <td>{{ s.Competitor_price or '—' }}</td>
+                    <td>{{ s.Final_price or '—' }}</td>
+                    <td>{{ s.Calculated_GAP or '—' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+{% if sdrs %}
+<div class="card">
+    <div class="card-header">Special Design Requests (SDR)</div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>SDR Nro.</th>
+                    <th>Fecha</th>
+                    <th>Precio</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in sdrs %}
+                <tr>
+                    <td><strong>{{ s.Sdr_number or s.Sdr_id }}</strong></td>
+                    <td>{{ s.Request_date or '—' }}</td>
+                    <td>{{ s.Sdr_price or '—' }}</td>
+                    <td>{{ s.Description or '—' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

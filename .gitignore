@@ -1,0 +1,12 @@
+# Base de datos con datos reales - nunca subir
+*.db
+*.sqlite
+*.sqlite3
+
+# Entorno virtual de Python
+venv/
+__pycache__/
+*.pyc
+
+# Archivos de configuración con contraseñas, si los tuvieras
+.env
